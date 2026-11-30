@@ -1,38 +1,29 @@
-# .
+# President University Pekanbaru Website
 
-This template should help get you started developing with Vue 3 in Vite.
+Website promosi kampus menggunakan Vue 3 dan Vite.
 
-## Recommended IDE Setup
+## Menjalankan website
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+1. Ekstrak file ZIP.
+2. Buka folder proyek di VS Code.
+3. Jalankan terminal pada folder yang berisi `package.json`.
+4. Jalankan perintah:
 
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
+```bash
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
+5. Buka alamat localhost yang muncul di terminal.
 
-```sh
+## Membuat versi siap publikasi
+
+Jalankan:
+
+```bash
 npm run build
 ```
+
+Hasil build akan berada di folder `dist`.
+
+Website ini menggunakan data dan gambar yang ada di folder `public`.
