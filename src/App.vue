@@ -1,561 +1,62 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { getCopy } from './data/content'
+
+import SiteHeader from './components/SiteHeader.vue'
+import HeroSection from './components/HeroSection.vue'
+import IntroStrip from './components/IntroStrip.vue'
+import AboutSection from './components/AboutSection.vue'
+import HistorySection from './components/HistorySection.vue'
+import ProgramsSection from './components/ProgramsSection.vue'
+import LeadershipSection from './components/LeadershipSection.vue'
+import FacilitiesSection from './components/FacilitiesSection.vue'
+import AdmissionSection from './components/AdmissionSection.vue'
+import NewsSection from './components/NewsSection.vue'
+import VideoSection from './components/VideoSection.vue'
+import ContactSection from './components/ContactSection.vue'
+import SiteFooter from './components/SiteFooter.vue'
+import FloatingHelp from './components/FloatingHelp.vue'
 
 const lang = ref('id')
-const menuOpen = ref(false)
-const showContactMenu = ref(false)
 const activeSection = ref('home')
-const activeSlide = ref(0)
-const lightboxImage = ref('')
-let carouselTimer
+const copy = computed(() => getCopy(lang.value))
 let sectionObserver
 
-const slides = [
-  {
-    image: '/images/facility-lobby&reception.jpg',
-    kicker: 'PENDIDIKAN UNTUK MASA DEPAN',
-    title: 'Membangun Masa Depan',
-    emphasis: 'Melalui Pendidikan',
-    description: 'Kembangkan potensi, perluas wawasan, dan persiapkan diri menghadapi dunia yang terus berkembang bersama PSDKU President University Pekanbaru.',
-  },
-  {
-    image: '/images/facility-classroom.jpg',
-    kicker: 'LINGKUNGAN AKADEMIK',
-    title: 'Belajar, Berkembang,',
-    emphasis: 'Berkolaborasi',
-    description: 'Temukan pengalaman belajar yang mendorong kemampuan berpikir kritis, kreativitas, dan kesiapan menghadapi tantangan profesional.',
-  },
-  {
-    image: '/images/facility-computer-lab.jpg',
-    kicker: 'FACULTY OF COMPUTING',
-    title: 'Jelajahi Dunia',
-    emphasis: 'Teknologi Digital',
-    description: 'Kenali program studi Informatika dan Sistem Informasi untuk mengembangkan kompetensi di bidang komputasi dan teknologi.',
-  },
-]
-
-const copy = computed(() => lang.value === 'id' ? {
-  top: 'PSDKU PRESIDENT UNIVERSITY PEKANBARU',
-  nav: ['Beranda', 'Tentang Kami', 'Program Studi', 'Pimpinan', 'Fasilitas', 'Penerimaan', 'Berita', 'Kontak'],
-  explore: 'Jelajahi Program Studi',
-  aboutBtn: 'Kenali Kampus Kami',
-  introTitle: 'PENDIDIKAN TINGGI DI PEKANBARU',
-  intro: 'Memperluas akses pendidikan tinggi berkualitas di Pekanbaru dan sekitarnya melalui Program Studi di Luar Kampus Utama (PSDKU) President University.',
-  aboutEyebrow: 'TENTANG KAMPUS',
-  aboutTitle: 'Mengenal lebih dekat',
-  aboutEm: 'President University Pekanbaru',
-  aboutLead: 'PSDKU President University Pekanbaru hadir untuk memperluas kesempatan memperoleh pendidikan tinggi berkualitas bagi masyarakat Pekanbaru dan wilayah sekitarnya.',
-  aboutText: 'Pembentukan kampus ini berawal dari kerja sama antara Yayasan Peputra Manggala Nusantara (YPMN) dan Yayasan Pendidikan President University (YPUP). Perjanjian kerja sama ditandatangani pada 28 November 2022 di Menara Batavia, Jakarta. Kehadiran PSDKU ini menjadi bagian dari upaya memperluas akses pendidikan tinggi di wilayah Pekanbaru.',
-  history: 'Baca sejarah kampus',
-  vision: 'ARAH PENGEMBANGAN',
-  visionTitle: 'Mendorong potensi dan',
-  visionEm: 'kesiapan menghadapi masa depan',
-  visionText: 'Menjadi perguruan tinggi terkemuka dan inovatif, memberikan kontribusi signifikan terhadap pengembangan ilmu pengetahuan, teknologi, dan sumber daya manusia yang beretika, berorientasi global, dan berkomitmen terhadap pembangunan berkelanjutan di Indonesia dan internasional.',
-  visionLink: 'Lihat visi dan misi resmi',
-  programsEyebrow: 'PROGRAM AKADEMIK',
-  programsTitle: 'Pilih bidang yang',
-  programsEm: 'ingin kamu kembangkan.',
-  programsDesc: 'PSDKU President University Pekanbaru memiliki dua program studi pada bidang komputasi. Pelajari fokus masing-masing program melalui informasi resmi.',
-  programs: [
-    ['Sistem Informasi', 'Mempelajari hubungan antara teknologi informasi, proses bisnis, dan kebutuhan organisasi. Bidang ini berfokus pada perancangan serta pengelolaan solusi sistem informasi.', 'Pelajari program'],
-    ['Informatika', 'Mempelajari komputasi dan pengembangan teknologi, termasuk pemrograman, algoritma, rekayasa perangkat lunak, serta penerapan teknologi digital.', 'Pelajari program'],
-  ],
-  leadershipEyebrow: 'PIMPINAN & AKADEMISI',
-  leadershipTitle: 'Mengenal pimpinan',
-  leadershipEm: 'dan akademisi kampus.',
-  leadershipDesc: 'Rektor ditampilkan terlebih dahulu, kemudian pimpinan PSDKU dan dosen yang tercantum pada halaman resmi program studi.',
-  facilityEyebrow: 'LINGKUNGAN KAMPUS',
-  facilityTitle: 'Ruang untuk belajar,',
-  facilityEm: 'berdiskusi, dan bertumbuh.',
-  facilityDesc: 'Kenali area kampus yang ditampilkan dalam dokumentasi fasilitas PSDKU President University Pekanbaru.',
-  admissionEyebrow: 'PENERIMAAN MAHASISWA',
-  admissionTitle: 'Mulai langkah',
-  admissionEm: 'menuju masa depan.',
-  admissionDesc: 'Informasi jalur penerimaan, persyaratan, dan beasiswa dapat berubah. Hubungi tim kampus untuk memperoleh ketentuan terbaru.',
-  routes: ['Jalur Online Test', 'Jalur Rapor', 'Jalur Prestasi', 'Jalur Tes'],
-  routeDesc: ['Seleksi melalui tes masuk secara daring sesuai ketentuan penerimaan.', 'Seleksi dengan mempertimbangkan nilai rapor sesuai persyaratan.', 'Jalur bagi calon mahasiswa dengan pencapaian akademik atau nonakademik.', 'Seleksi melalui tes masuk sesuai jadwal dan ketentuan kampus.'],
-  admissionLink: 'Informasi penerimaan resmi',
-  scholarship: 'Informasi beasiswa',
-  scholarshipDesc: 'Lihat persyaratan dan ketentuan beasiswa pada halaman resmi kampus.',
-  newsEyebrow: 'KABAR & KEGIATAN',
-  newsTitle: 'Cerita dan aktivitas',
-  newsEm: 'dari kampus.',
-  newsDesc: 'Ikuti kegiatan akademik, pengembangan mahasiswa, dan aktivitas sosial yang diberitakan oleh kampus.',
-  allNews: 'Lihat semua berita',
-  videoEyebrow: 'VIDEO PROFIL',
-  videoTitle: 'Mengenal President University',
-  videoEm: 'melalui video.',
-  videoDesc: 'Video profil dari kanal YouTube resmi President University. Video ini memperkenalkan universitas secara umum, bukan dokumentasi khusus gedung PSDKU Pekanbaru.',
-  contactEyebrow: 'HUBUNGI KAMI',
-  contactTitle: 'Butuh informasi',
-  contactEm: 'lebih lanjut?',
-  contactDesc: 'Hubungi PSDKU President University Pekanbaru untuk memperoleh informasi mengenai program studi, penerimaan mahasiswa, dan kegiatan kampus.',
-  address: 'Alamat',
-  phone: 'Telepon / WhatsApp',
-  email: 'Email',
-  instagram: 'Instagram',
-  help: 'Butuh bantuan?',
-  helpText: 'Hubungi tim informasi kampus melalui WhatsApp.',
-  whatsapp: 'Chat WhatsApp',
-  footer: 'Informasi kampus merujuk pada kanal resmi President University Pekanbaru.',
-  readMore: 'Baca selengkapnya',
-} : {
-  top: 'PRESIDENT UNIVERSITY PEKANBARU OFF-CAMPUS STUDY PROGRAM',
-  nav: ['Home', 'About', 'Study Programs', 'Leadership', 'Facilities', 'Admission', 'News', 'Contact'],
-  explore: 'Explore Study Programs',
-  aboutBtn: 'Discover Our Campus',
-  introTitle: 'HIGHER EDUCATION IN PEKANBARU',
-  intro: 'Expanding access to quality higher education in Pekanbaru and surrounding areas through President University’s Off-Campus Study Program (PSDKU).',
-  aboutEyebrow: 'ABOUT THE CAMPUS',
-  aboutTitle: 'Discover',
-  aboutEm: 'President University Pekanbaru',
-  aboutLead: 'PSDKU President University Pekanbaru aims to expand access to quality higher education for people in Pekanbaru and its surrounding areas.',
-  aboutText: 'The campus was established through cooperation between Yayasan Peputra Manggala Nusantara (YPMN) and Yayasan Pendidikan President University (YPUP). The cooperation agreement was signed on 28 November 2022 in Jakarta as part of the effort to expand higher education access in Pekanbaru.',
-  history: 'Read campus history',
-  vision: 'OUR DIRECTION',
-  visionTitle: 'Developing potential and',
-  visionEm: 'future readiness',
-  visionText: 'To become a leading and innovative higher education institution, contributing significantly to the development of science, technology, and ethical, globally oriented human resources committed to sustainable development in Indonesia and internationally.',
-  visionLink: 'View official vision and mission',
-  programsEyebrow: 'ACADEMIC PROGRAMS',
-  programsTitle: 'Choose the field',
-  programsEm: 'you want to develop.',
-  programsDesc: 'PSDKU President University Pekanbaru offers two study programs in computing. Explore each program through the official information pages.',
-  programs: [
-    ['Information Systems', 'Explore the relationship between information technology, business processes, and organizational needs, with a focus on designing and managing information systems solutions.', 'Explore program'],
-    ['Informatics', 'Study computing and technology development, including programming, algorithms, software engineering, and digital technology applications.', 'Explore program'],
-  ],
-  leadershipEyebrow: 'LEADERSHIP & ACADEMICS',
-  leadershipTitle: 'Meet the university',
-  leadershipEm: 'leadership and academics.',
-  leadershipDesc: 'The Rector is presented first, followed by PSDKU leaders and lecturers listed on the official study program pages.',
-  facilityEyebrow: 'CAMPUS ENVIRONMENT',
-  facilityTitle: 'Spaces to learn,',
-  facilityEm: 'connect, and grow.',
-  facilityDesc: 'Explore areas featured in the PSDKU President University Pekanbaru campus facilities documentation.',
-  admissionEyebrow: 'STUDENT ADMISSION',
-  admissionTitle: 'Take the first step',
-  admissionEm: 'towards your future.',
-  admissionDesc: 'Admission routes, requirements, and scholarships may change. Contact the campus team for the latest information.',
-  routes: ['Online Test', 'Report Card', 'Achievement', 'Entrance Test'],
-  routeDesc: ['Online admission test according to current admission requirements.', 'Selection based on report card grades and applicable requirements.', 'For applicants with academic or non-academic achievements.', 'Admission test according to the campus schedule and requirements.'],
-  admissionLink: 'Official admission information',
-  scholarship: 'Scholarship information',
-  scholarshipDesc: 'Review scholarship requirements and terms on the official campus page.',
-  newsEyebrow: 'CAMPUS NEWS',
-  newsTitle: 'Stories and activities',
-  newsEm: 'from our campus.',
-  newsDesc: 'Follow academic events, student development, and community activities reported by the campus.',
-  allNews: 'All news',
-  videoEyebrow: 'PROFILE VIDEO',
-  videoTitle: 'Discover President University',
-  videoEm: 'through video.',
-  videoDesc: 'A profile video from President University’s official YouTube channel. It introduces the university in general, not specifically the PSDKU Pekanbaru building.',
-  contactEyebrow: 'CONTACT US',
-  contactTitle: 'Need more',
-  contactEm: 'information?',
-  contactDesc: 'Contact PSDKU President University Pekanbaru for information about study programs, admissions, and campus activities.',
-  address: 'Address',
-  phone: 'Phone / WhatsApp',
-  email: 'Email',
-  instagram: 'Instagram',
-  help: 'Need assistance?',
-  helpText: 'Contact the campus information team via WhatsApp.',
-  whatsapp: 'Chat on WhatsApp',
-  footer: 'Campus information refers to official President University Pekanbaru channels.',
-  readMore: 'Read more',
-})
-
-const navItems = computed(() => copy.value.nav.map((label, i) => ({
-  label, href: ['#home', '#about', '#programs', '#leadership', '#facilities', '#admission', '#news', '#contact'][i],
-})))
-
-const rector = {
-  name: 'Handa S. Abidin, S.H., LL.M., Ph.D.',
-  role: 'Rektor President University',
-  image: 'https://pekanbaru.president.ac.id/upload/en/our_leader/Handa-S-Abidin.jpg',
-  description: 'Rektor President University yang mendukung pengembangan PSDKU Pekanbaru sebagai bagian dari perluasan akses pendidikan tinggi. Dalam sambutannya, beliau berharap kampus ini dapat menggali kekuatan dan potensi yang ada di Pekanbaru.',
-}
-
-const campusLeaders = [
-  { name: 'Dinarti Tarigan, BBA, MBA, Ph.D. (Cand.)', role: 'Direktur PSDKU President University Pekanbaru', image: '/images/team-director.jpg' },
-  { name: 'Prof. Dr. Ir. Wiranto Herry Utomo, M.Kom.', role: 'Dekan Fakultas Ilmu Komputer', image: '/images/team-dean.jpg' },
-  { name: 'Arif Hardi, S.T., M.Sc.', role: 'Ketua Program Studi Informatika', image: '/images/team-head-it.jpg' },
-]
-
-const lecturers = [
-  { name: 'Abdul Ghofir', role: 'Dosen', image: '' },
-  { name: 'Andika Candra Jaya', role: 'Dosen', image: '' },
-  { name: 'Nur Hadisukmana', role: 'Dosen', image: '' },
-  { name: 'Shella Eldwina Fitri, S.T., M.Eng.', role: 'Dosen', image: 'https://pekanbaru.president.ac.id/upload/en/our_lecturer/dosen%20shella.jpg' },
-  { name: 'Genta Sahuri', role: 'Dosen', image: '' },
-  { name: 'Hadi Suprayitno', role: 'Dosen', image: '' },
-]
-
-const facilities = [
-  { name: 'Lobby & Reception', detail: 'Area penerimaan dan informasi kampus.', image: '/images/facility-lobby&reception.jpg' },
-  { name: 'Ruang Kelas', detail: 'Ruang pembelajaran untuk kegiatan akademik.', image: '/images/facility-classroom.jpg' },
-  { name: 'Laboratorium Komputer', detail: 'Area praktik untuk mendukung pembelajaran komputasi.', image: '/images/facility-computer-lab.jpg' },
-  { name: 'Perpustakaan', detail: 'Area belajar dan membaca mahasiswa.', image: '/images/facility-library.jpg' },
-  { name: 'Student Lounge', detail: 'Area diskusi dan aktivitas mahasiswa.', image: '/images/facility-lounge.jpg' },
-]
-
-const news = [
-  { date: '25 November 2026', title: 'President University Pekanbaru Gelar Career Seminar', text: 'Seminar karier bertema penyelarasan potensi mahasiswa dengan kebutuhan industri.', image: '/images/facility-classroom.jpg', href: 'https://pekanbaru.president.ac.id/id/berita-acara' },
-  { date: '25 November 2026', title: 'Essay Writing & LPDP Scholarship Guidance', text: 'Kegiatan edukatif mengenai strategi penulisan esai dan panduan beasiswa LPDP.', image: '/images/facility-lounge.jpg', href: 'https://pekanbaru.president.ac.id/news-events/5552-president-university-pekanbaru-hosts-essay-writing' },
-  { date: '02 Februari 2026', title: 'PUMA IT dan PUMA IS Gelar PRESFEST', text: 'Kegiatan mahasiswa dengan konsep Costume Party yang menjadi ruang untuk berkreasi, bekerja sama, dan mengembangkan kemampuan organisasi.', image: 'https://pekanbaru.president.ac.id/upload/en/news_and_events/thumbnail/acde05c92f12a6e49ada8b9f9524a155.jpeg', href: 'https://pekanbaru.president.ac.id/news-events/1260-puma-it-and-puma-is-successfully-organized-presfes' },
-]
-
-const contactUrl = 'https://wa.me/6285942363468'
-const instagramUrl = 'https://www.instagram.com/presunivpekanbaru/'
-const officialEmail = 'presuniv_pekanbaru@president.ac.id'
-
-function nextSlide() { activeSlide.value = (activeSlide.value + 1) % slides.length }
-function setLanguage(value) { lang.value = value; menuOpen.value = false }
-function openImage(src) { lightboxImage.value = src; document.body.style.overflow = 'hidden' }
-function closeImage() { lightboxImage.value = ''; document.body.style.overflow = '' }
-
 onMounted(() => {
-  carouselTimer = window.setInterval(nextSlide, 5500)
   sectionObserver = new IntersectionObserver((entries) => {
     const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
     if (visible) activeSection.value = visible.target.id
   }, { rootMargin: '-25% 0px -60% 0px', threshold: [0, .15, .35, .6] })
   document.querySelectorAll('main section[id]').forEach(section => sectionObserver.observe(section))
 })
-onUnmounted(() => {
-  window.clearInterval(carouselTimer)
-  sectionObserver?.disconnect()
-  document.body.style.overflow = ''
-})
+onUnmounted(() => sectionObserver?.disconnect())
 </script>
 
 <template>
   <div class="site-shell">
-    <div class="topbar">
-      <div class="container topbar-inner">
-        <span>{{ copy.top }}</span>
-        <div class="topbar-right">
-          <span class="topbar-note">{{ lang === 'id' ? 'Pendidikan tinggi untuk masa depan' : 'Higher education for the future' }}</span>
-          <div class="language-switch" aria-label="Language selector">
-            <button :class="{ active: lang === 'id' }" @click="setLanguage('id')" aria-label="Bahasa Indonesia" title="Bahasa Indonesia"><span class="flag">🇮🇩</span></button>
-            <button :class="{ active: lang === 'en' }" @click="setLanguage('en')" aria-label="English" title="English"><span class="flag">🇺🇸</span></button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <header class="main-header">
-      <div class="container header-inner">
-        <a class="brand" href="#home" aria-label="President University Pekanbaru">
-          <span class="brand-emblem"><img src="/logo-president-university.png" alt="Logo President University" /></span>
-          <span class="brand-copy"><strong>PRESIDENT UNIVERSITY</strong><small>PEKANBARU CAMPUS</small></span>
-        </a>
-
-        <button class="menu-toggle" type="button" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen" aria-label="Toggle navigation">
-          <span></span><span></span><span></span>
-        </button>
-
-        <nav class="main-nav" :class="{ 'is-open': menuOpen }" aria-label="Main navigation">
-          <a v-for="item in navItems" :key="item.href" :href="item.href" :class="{ active: activeSection === item.href.slice(1) }" @click="activeSection = item.href.slice(1); menuOpen = false">{{ item.label }}</a>
-        </nav>
-      </div>
-    </header>
+    <SiteHeader :lang="lang" :copy="copy" :active-section="activeSection" @set-language="lang = $event" @navigate="activeSection = $event" />
 
     <main>
-      <section class="hero" id="home">
-        <div v-for="(slide, i) in slides" :key="slide.image" class="hero-slide" :class="{ active: activeSlide === i }">
-          <img :src="slide.image" :alt="slide.kicker" />
-        </div>
-        <div class="hero-overlay"></div>
-        <div class="container hero-content">
-          <div class="hero-kicker"><span></span>{{ slides[activeSlide].kicker }}</div>
-          <h1>{{ slides[activeSlide].title }}<br /><em>{{ slides[activeSlide].emphasis }}</em></h1>
-          <p>{{ lang === 'id' ? slides[activeSlide].description : [
-            'Develop your potential, broaden your perspective, and prepare for a changing world with PSDKU President University Pekanbaru.',
-            'Discover a learning experience that encourages critical thinking, creativity, and readiness for professional challenges.',
-            'Explore Informatics and Information Systems to develop skills in computing and technology.'
-          ][activeSlide] }}</p>
-          <div class="hero-actions">
-            <a class="button button-red" href="#programs">{{ copy.explore }} <span>→</span></a>
-            <a class="button button-outline" href="#about">{{ copy.aboutBtn }}</a>
-          </div>
-          <div class="hero-bottom">
-            <span class="hero-location"><i></i>Pekanbaru, Riau, Indonesia</span>
-            <div class="hero-controls">
-              <button v-for="(_, i) in slides" :key="i" :class="{ active: activeSlide === i }" @click="activeSlide = i" :aria-label="`Slide ${i + 1}`"></button>
-              <span>0{{ activeSlide + 1 }} <b>/</b> 0{{ slides.length }}</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="intro-strip">
-        <div class="container intro-grid">
-          <div class="intro-label">{{ copy.introTitle }}</div>
-          <p>{{ copy.intro }}</p>
-          <a href="#about" class="text-link">{{ lang === 'id' ? 'Tentang kampus' : 'About campus' }} <span>↗</span></a>
-        </div>
-      </section>
-
-      <section class="section about-section" id="about">
-        <div class="container about-layout">
-          <div class="section-heading">
-            <span class="eyebrow">{{ copy.aboutEyebrow }}</span>
-            <h2>{{ copy.aboutTitle }}<br /><em>{{ copy.aboutEm }}</em></h2>
-            <div class="heading-rule"></div>
-          </div>
-          <div class="about-copy">
-            <p class="lead">{{ copy.aboutLead }}</p>
-            <p>{{ copy.aboutText }}</p>
-            <a class="text-link" href="https://pekanbaru.president.ac.id/id/tentang-kami/presuniv-pekanbaru" target="_blank" rel="noopener noreferrer">{{ copy.history }} <span>↗</span></a>
-          </div>
-        </div>
-        <div class="container vision-panel">
-          <div class="vision-icon">✦</div>
-          <div>
-            <span class="eyebrow light">{{ copy.vision }}</span>
-            <h3>{{ copy.visionTitle }}<br /><em>{{ copy.visionEm }}</em></h3>
-            <p>{{ copy.visionText }}</p>
-            <ul class="mission-list" v-if="lang === 'id'">
-              <li>Memberikan pendidikan berkualitas tinggi yang mengintegrasikan teori dan praktik.</li>
-              <li>Mendorong penelitian dan pengembangan yang inovatif serta berdampak.</li>
-              <li>Membangun kemitraan strategis dengan industri, pemerintah, dan lembaga pendidikan.</li>
-              <li>Berkomitmen pada pengabdian masyarakat dan kepedulian lingkungan.</li>
-              <li>Meningkatkan kompetensi dosen, pegawai, dan kualitas lingkungan belajar.</li>
-            </ul>
-            <ul class="mission-list" v-else>
-              <li>Provide high-quality education integrating theory and practice.</li>
-              <li>Encourage innovative research and development with meaningful impact.</li>
-              <li>Build strategic partnerships with industry, government, and educational institutions.</li>
-              <li>Commit to community service and environmental awareness.</li>
-              <li>Improve staff competencies and the quality of the learning environment.</li>
-            </ul>
-            <a href="https://pekanbaru.president.ac.id/id/tentang-kami/visi-misi" target="_blank" rel="noopener noreferrer">{{ copy.visionLink }} ↗</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section history-org-section" id="history">
-        <div class="container history-section">
-          <div class="section-topline">
-            <div class="section-heading">
-              <span class="eyebrow">{{ lang === 'id' ? 'PERJALANAN INSTITUSI' : 'INSTITUTIONAL JOURNEY' }}</span>
-              <h2>{{ lang === 'id' ? 'Dari Jababeka hingga' : 'From Jababeka to' }}<br /><em>Pekanbaru.</em></h2>
-            </div>
-            <p class="section-description">{{ lang === 'id' ? 'Sejarah President University bermula dari gagasan membangun institusi pendidikan yang menyiapkan pemimpin masa depan. Pengembangan PSDKU Pekanbaru menjadi bagian dari perluasan akses pendidikan tinggi.' : 'President University began with an idea to build an institution preparing future leaders. The Pekanbaru off-campus study program is part of its effort to expand access to higher education.' }}</p>
-          </div>
-          <div class="history-photos">
-            <figure class="history-photo history-photo-main">
-              <img src="https://i.ytimg.com/vi/_3G-PYCVuKs/maxresdefault.jpg" alt="President University main campus in Jababeka" loading="lazy" />
-              <figcaption><span>01</span><div><strong>President University</strong><small>{{ lang === 'id' ? 'Kampus utama · Jababeka, Cikarang' : 'Main campus · Jababeka, Cikarang' }}</small></div></figcaption>
-            </figure>
-            <figure class="history-photo history-photo-pku">
-              <img src="/images/facility-lobby&reception.jpg" alt="PSDKU President University Pekanbaru lobby" loading="lazy" />
-              <figcaption><span>02</span><div><strong>PSDKU Pekanbaru</strong><small>{{ lang === 'id' ? 'Kampus Pekanbaru · Riau' : 'Pekanbaru campus · Riau' }}</small></div></figcaption>
-            </figure>
-          </div>
-          <div class="timeline">
-            <article><span>1997</span><div><h3>{{ lang === 'id' ? 'Gagasan pendirian' : 'Initial concept' }}</h3><p>{{ lang === 'id' ? 'Gagasan President University dirumuskan oleh S. D. Darmono bersama Prof. Donald W. Watts.' : 'The concept of President University was formulated by S. D. Darmono and Prof. Donald W. Watts.' }}</p></div></article>
-            <article><span>2001</span><div><h3>{{ lang === 'id' ? 'Mulai beroperasi' : 'Operations began' }}</h3><p>{{ lang === 'id' ? 'Institusi mulai beroperasi dengan nama Cikarang School of Engineering.' : 'The institution began operating as Cikarang School of Engineering.' }}</p></div></article>
-            <article><span>2004</span><div><h3>{{ lang === 'id' ? 'Menjadi universitas' : 'Official university status' }}</h3><p>{{ lang === 'id' ? 'President University memperoleh status resmi sebagai universitas pada 16 April 2004.' : 'President University received official university status on 16 April 2004.' }}</p></div></article>
-            <article><span>2022</span><div><h3>{{ lang === 'id' ? 'Kerja sama untuk Pekanbaru' : 'Partnership for Pekanbaru' }}</h3><p>{{ lang === 'id' ? 'Yayasan Peputra Manggala Nusantara (YPMN) dan Yayasan Pendidikan President University (YPUP) menandatangani perjanjian kerja sama pada 28 November 2022.' : 'Yayasan Peputra Manggala Nusantara (YPMN) and Yayasan Pendidikan President University (YPUP) signed a cooperation agreement on 28 November 2022.' }}</p></div></article>
-            <article><span>2023</span><div><h3>{{ lang === 'id' ? 'Grand opening PSDKU Pekanbaru' : 'PSDKU Pekanbaru grand opening' }}</h3><p>{{ lang === 'id' ? 'PSDKU President University Pekanbaru menggelar grand opening pada November 2023.' : 'PSDKU President University Pekanbaru held its grand opening in November 2023.' }}</p></div></article>
-          </div>
-          <a class="text-link" href="https://president.ac.id/about-us/history" target="_blank" rel="noopener noreferrer">{{ lang === 'id' ? 'Sejarah President University' : 'President University history' }} ↗</a>
-          <a class="text-link history-link" href="https://pekanbaru.president.ac.id/id/tentang-kami/presuniv-pekanbaru" target="_blank" rel="noopener noreferrer">{{ lang === 'id' ? 'Sejarah PSDKU Pekanbaru' : 'PSDKU Pekanbaru history' }} ↗</a>
-        </div>
-        <div class="container student-org" id="student-organizations">
-          <div class="section-topline">
-            <div class="section-heading">
-              <span class="eyebrow">{{ lang === 'id' ? 'KEHIDUPAN MAHASISWA' : 'STUDENT LIFE' }}</span>
-              <h2>{{ lang === 'id' ? 'Berkembang bersama' : 'Grow together through' }}<br /><em>{{ lang === 'id' ? 'organisasi mahasiswa.' : 'student organizations.' }}</em></h2>
-            </div>
-            <p class="section-description">{{ lang === 'id' ? 'Kegiatan organisasi menjadi ruang bagi mahasiswa untuk mengembangkan kepemimpinan, komunikasi, kerja sama, kreativitas, dan kepedulian sosial.' : 'Student organizations provide opportunities to develop leadership, communication, teamwork, creativity, and social awareness.' }}</p>
-          </div>
-          <div class="org-grid">
-            <article class="org-card"><span class="org-mark">IT</span><div><span class="eyebrow">PUMA IT</span><h3>President University Major Association – Informatics</h3><p>{{ lang === 'id' ? 'Organisasi mahasiswa bidang Informatika yang mendukung pengembangan kemampuan teknologi, kreativitas, kolaborasi, dan kontribusi sosial mahasiswa.' : 'The Informatics student association supports technology skills, creativity, collaboration, and social contribution.' }}</p><a href="https://www.instagram.com/pumait_pku/" target="_blank" rel="noopener noreferrer">{{ lang === 'id' ? 'Instagram PUMA IT' : 'PUMA IT Instagram' }} ↗</a></div></article>
-            <article class="org-card"><span class="org-mark org-is">IS</span><div><span class="eyebrow">PUMA IS</span><h3>President University Major Association – Information Systems</h3><p>{{ lang === 'id' ? 'Organisasi mahasiswa Sistem Informasi yang menjadi wadah aspirasi, pengembangan minat dan bakat, serta peningkatan soft skills dan hard skills.' : 'The Information Systems student association provides a platform for aspirations, interests, talents, and soft- and hard-skill development.' }}</p><a href="https://www.instagram.com/pumais_pku/" target="_blank" rel="noopener noreferrer">{{ lang === 'id' ? 'Instagram PUMA IS' : 'PUMA IS Instagram' }} ↗</a></div></article>
-          </div>
-          <p class="section-footnote">{{ lang === 'id' ? 'PUMA IT dan PUMA IS tercatat berkolaborasi menyelenggarakan PRESFEST di President University Pekanbaru.' : 'PUMA IT and PUMA IS are documented as collaborating on PRESFEST at President University Pekanbaru.' }}</p>
-        </div>
-      </section>
-
-      <section class="section programs-section" id="programs">
-        <div class="container">
-          <div class="section-topline">
-            <div class="section-heading">
-              <span class="eyebrow">{{ copy.programsEyebrow }}</span>
-              <h2>{{ copy.programsTitle }}<br /><em>{{ copy.programsEm }}</em></h2>
-            </div>
-            <p class="section-description">{{ copy.programsDesc }}</p>
-          </div>
-          <div class="program-grid">
-            <article v-for="(program, index) in copy.programs" :key="program[0]" class="program-card">
-              <div class="image-button program-visual" :aria-label="program[0]">
-                <img :src="index === 0 ? '/images/program-information-systems.jpg' : '/images/program-informatics.jpg'" :alt="program[0]" loading="lazy" />
-                <span class="program-number">0{{ index + 1 }}</span><span class="zoom-hint">＋</span>
-              </div>
-              <div class="program-info">
-                <span class="eyebrow">FACULTY OF COMPUTING</span>
-                <h3>{{ program[0] }}</h3><p>{{ program[1] }}</p>
-                <a :href="index === 0 ? 'https://pekanbaru.president.ac.id/study-program/sylabus/4235-information-system' : 'https://pekanbaru.president.ac.id/study-program/sylabus/1246-informatics'" target="_blank" rel="noopener noreferrer" class="text-link">{{ program[2] }} <span>↗</span></a>
-              </div>
-            </article>
-          </div>
-          <p class="section-footnote">{{ lang === 'id' ? 'Informasi kurikulum, persyaratan, dan status akreditasi perlu dikonfirmasi melalui halaman resmi masing-masing program.' : 'Please confirm curriculum, requirements, and accreditation status through each official program page.' }}</p>
-        </div>
-      </section>
-
-      <section class="section leadership-section" id="leadership">
-        <div class="container">
-          <div class="section-topline">
-            <div class="section-heading"><span class="eyebrow">{{ copy.leadershipEyebrow }}</span><h2>{{ copy.leadershipTitle }}<br /><em>{{ copy.leadershipEm }}</em></h2></div>
-            <p class="section-description">{{ copy.leadershipDesc }}</p>
-          </div>
-          <article class="rector-feature">
-            <div class="rector-copy">
-              <span class="eyebrow">{{ lang === 'id' ? 'REKTOR PRESIDENT UNIVERSITY' : 'RECTOR OF PRESIDENT UNIVERSITY' }}</span>
-              <h3>{{ rector.name }}</h3>
-              <p class="rector-role">{{ rector.role }}</p>
-              <p>{{ lang === 'id' ? rector.description : 'The Rector supports the development of PSDKU Pekanbaru as part of President University’s effort to expand access to higher education. In his welcome message, he expressed hope that the campus would help explore the strengths and potential of Pekanbaru.' }}</p>
-              <a class="text-link" href="https://pekanbaru.president.ac.id/id/tentang-kami/sambutan-rektor" target="_blank" rel="noopener noreferrer">{{ lang === 'id' ? 'Baca sambutan rektor' : 'Read the Rector’s welcome' }} ↗</a>
-            </div>
-            <div class="rector-photo"><img :src="rector.image" :alt="rector.name" loading="lazy" /></div>
-          </article>
-
-          <div class="academic-subheading">
-            <span class="eyebrow">{{ lang === 'id' ? 'PIMPINAN PSDKU' : 'PSDKU LEADERS' }}</span>
-            <h3>{{ lang === 'id' ? 'Pengelola kampus Pekanbaru' : 'Pekanbaru campus management' }}</h3>
-          </div>
-          <div class="leader-grid leader-grid-campus">
-            <article v-for="leader in campusLeaders" :key="leader.name" class="leader-card">
-              <div class="image-button leader-photo" :aria-label="`Portrait of ${leader.name}`">
-                <img :src="leader.image" :alt="leader.name" loading="lazy" />
-              </div>
-              <div class="leader-info"><h3>{{ leader.name }}</h3><p>{{ leader.role }}</p></div>
-            </article>
-          </div>
-
-          <div class="academic-subheading lecturers-heading">
-            <span class="eyebrow">{{ lang === 'id' ? 'TENAGA PENGAJAR' : 'ACADEMIC STAFF' }}</span>
-            <h3>{{ lang === 'id' ? 'Dosen' : 'Lecturers' }}</h3>
-          </div>
-          <div class="lecturer-grid">
-            <article v-for="lecturer in lecturers" :key="lecturer.name" class="lecturer-card">
-              <div v-if="lecturer.image" class="lecturer-photo">
-                <img :src="lecturer.image" :alt="lecturer.name" loading="lazy" />
-              </div>
-              <div v-else class="lecturer-photo lecturer-photo-empty">
-                <span>Foto akan ditambahkan</span>
-              </div>
-              <div class="lecturer-info"><h4>{{ lecturer.name }}</h4><p>{{ lecturer.role }}</p></div>
-            </article>
-          </div>
-          <div class="academic-links">
-            <a href="https://pekanbaru.president.ac.id/study-program/our-lecturer/1246-informatics" target="_blank" rel="noopener noreferrer">{{ lang === 'id' ? 'Daftar dosen Informatika' : 'Informatics lecturers' }} ↗</a>
-            <a href="https://pekanbaru.president.ac.id/study-program/our-lecturer/4235-information-system" target="_blank" rel="noopener noreferrer">{{ lang === 'id' ? 'Daftar dosen Sistem Informasi' : 'Information Systems lecturers' }} ↗</a>
-          </div>
-          <p class="academic-note">{{ lang === 'id' ? 'Daftar akademisi mengikuti nama yang ditampilkan pada halaman resmi program studi President University Pekanbaru. Profil dapat berubah mengikuti pembaruan kampus.' : 'The academic profiles follow the names displayed on the official President University Pekanbaru study program pages and may change as the campus updates its information.' }}</p>
-        </div>
-      </section>
-
-      <section class="section facilities-section" id="facilities">
-        <div class="container">
-          <div class="section-topline">
-            <div class="section-heading"><span class="eyebrow">{{ copy.facilityEyebrow }}</span><h2>{{ copy.facilityTitle }}<br /><em>{{ copy.facilityEm }}</em></h2></div>
-            <p class="section-description">{{ copy.facilityDesc }}</p>
-          </div>
-          <div class="facility-grid">
-            <article v-for="(facility, index) in facilities" :key="facility.name" class="facility-card">
-              <div class="image-button facility-image" :aria-label="facility.name">
-                <img :src="facility.image" :alt="facility.name" loading="lazy" /><span class="zoom-hint">＋</span>
-              </div>
-              <div class="facility-caption"><div><span>0{{ index + 1 }}</span><h3>{{ facility.name }}</h3></div><p>{{ facility.detail }}</p></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="admission-section" id="admission">
-        <div class="container admission-layout">
-          <div class="admission-intro">
-            <span class="eyebrow light">{{ copy.admissionEyebrow }}</span>
-            <h2>{{ copy.admissionTitle }}<br /><em>{{ copy.admissionEm }}</em></h2>
-            <p>{{ copy.admissionDesc }}</p>
-            <a class="button button-light" href="https://pekanbaru.president.ac.id/id/sarjana" target="_blank" rel="noopener noreferrer">{{ copy.admissionLink }} <span>↗</span></a>
-          </div>
-          <div class="admission-list">
-            <article v-for="(route, index) in copy.routes" :key="route" class="admission-item"><span>0{{ index + 1 }}</span><div><h3>{{ route }}</h3><p>{{ copy.routeDesc[index] }}</p></div><span class="admission-arrow">↗</span></article>
-            <div class="scholarship-note"><strong>{{ copy.scholarship }}</strong><p>{{ copy.scholarshipDesc }}</p><a href="https://pekanbaru.president.ac.id/academic/scholarship" target="_blank" rel="noopener noreferrer">{{ lang === 'id' ? 'Lihat halaman beasiswa' : 'View scholarship page' }} ↗</a></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section news-section" id="news">
-        <div class="container">
-          <div class="section-topline">
-            <div class="section-heading"><span class="eyebrow">{{ copy.newsEyebrow }}</span><h2>{{ copy.newsTitle }}<br /><em>{{ copy.newsEm }}</em></h2></div>
-            <a class="text-link all-news" href="https://pekanbaru.president.ac.id/id/berita-acara" target="_blank" rel="noopener noreferrer">{{ copy.allNews }} <span>↗</span></a>
-          </div>
-          <p class="section-description news-intro">{{ copy.newsDesc }}</p>
-          <div class="news-grid">
-            <article v-for="item in news" :key="item.title" class="news-card">
-              <div class="image-button news-image" :aria-label="item.title"><img :src="item.image" :alt="item.title" loading="lazy" /><span class="zoom-hint">＋</span></div>
-              <div class="news-info"><time>{{ item.date }}</time><h3>{{ item.title }}</h3><p>{{ item.text }}</p><a :href="item.href" target="_blank" rel="noopener noreferrer" class="text-link">{{ copy.readMore }} <span>↗</span></a></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section video-section" id="video">
-        <div class="container">
-          <div class="section-topline">
-            <div class="section-heading"><span class="eyebrow">{{ copy.videoEyebrow }}</span><h2>{{ copy.videoTitle }}<br /><em>{{ copy.videoEm }}</em></h2></div>
-            <p class="section-description">{{ copy.videoDesc }}</p>
-          </div>
-          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/_3G-PYCVuKs?autoplay=1&mute=1&loop=1&playlist=_3G-PYCVuKs&controls=1&playsinline=1" title="President University Profile Video 2021" loading="lazy" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <a class="text-link video-channel" href="https://www.youtube.com/@presidentuniversity6255" target="_blank" rel="noopener noreferrer">YouTube President University ↗</a>
-        </div>
-      </section>
-
-      <section class="contact-section" id="contact">
-        <div class="container contact-layout">
-          <div><span class="eyebrow light">{{ copy.contactEyebrow }}</span><h2>{{ copy.contactTitle }}<br /><em>{{ copy.contactEm }}</em></h2><p>{{ copy.contactDesc }}</p></div>
-          <div class="contact-card">
-            <div class="contact-row"><span>{{ copy.address }}</span><strong>Plaza The Central Lt. 2,<br />Jalan Ahmad Yani No. 42A,<br />Pekanbaru, Riau, Indonesia</strong></div>
-            <div class="contact-row"><span>{{ copy.phone }}</span><strong>0859 4236 3468</strong></div>
-            <div class="contact-row"><span>{{ copy.email }}</span><strong><a :href="`mailto:${officialEmail}`">{{ officialEmail }}</a></strong></div>
-            <div class="contact-row"><span>{{ copy.instagram }}</span><strong><a :href="instagramUrl" target="_blank" rel="noopener noreferrer">@presunivpekanbaru</a></strong></div>
-            <div class="contact-actions"><a class="button button-red" :href="contactUrl" target="_blank" rel="noopener noreferrer">{{ copy.whatsapp }} ↗</a><a class="contact-map" href="https://www.google.com/maps/search/?api=1&query=Plaza+The+Central+Jalan+Ahmad+Yani+42A+Pekanbaru" target="_blank" rel="noopener noreferrer">{{ lang === 'id' ? 'Lihat lokasi' : 'View location' }} ↗</a></div>
-          </div>
-        </div>
-      </section>
+      <HeroSection :lang="lang" :copy="copy" />
+      <IntroStrip :lang="lang" :copy="copy" />
+      <AboutSection :lang="lang" :copy="copy" />
+      <HistorySection :lang="lang" :copy="copy" />
+      <ProgramsSection :lang="lang" :copy="copy" />
+      <LeadershipSection :lang="lang" :copy="copy" />
+      <FacilitiesSection :lang="lang" :copy="copy" />
+      <AdmissionSection :lang="lang" :copy="copy" />
+      <NewsSection :lang="lang" :copy="copy" />
+      <VideoSection :lang="lang" :copy="copy" />
+      <ContactSection :lang="lang" :copy="copy" />
     </main>
 
-    <footer class="footer footer-tech">
-      <div class="container footer-main">
-        <div class="footer-brand"><a class="brand brand-footer" href="#home"><span class="brand-emblem"><img src="/logo-president-university.png" alt="Logo President University" /></span><span class="brand-copy"><strong>PRESIDENT UNIVERSITY</strong><small>PEKANBARU CAMPUS</small></span></a><p>Where tomorrow's leaders come together.</p></div>
-        <div class="footer-nav"><h3>{{ lang === 'id' ? 'Jelajahi' : 'Explore' }}</h3><a href="#about">{{ copy.nav[1] }}</a><a href="#programs">{{ copy.nav[2] }}</a><a href="#facilities">{{ copy.nav[4] }}</a><a href="#admission">{{ copy.nav[5] }}</a></div>
-        <div class="footer-nav"><h3>{{ lang === 'id' ? 'Informasi Resmi' : 'Official Information' }}</h3><a href="https://pekanbaru.president.ac.id/" target="_blank" rel="noopener noreferrer">Website Kampus</a><a href="https://pekanbaru.president.ac.id/id/berita-acara" target="_blank" rel="noopener noreferrer">News & Events</a><a href="https://pekanbaru.president.ac.id/academic/scholarship" target="_blank" rel="noopener noreferrer">Scholarship</a></div>
-        <div class="footer-nav"><h3>{{ lang === 'id' ? 'Ikuti Kami' : 'Follow Us' }}</h3><a :href="instagramUrl" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a :href="`mailto:${officialEmail}`">Email ↗</a><a :href="contactUrl" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="https://www.youtube.com/@presidentuniversity6255" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>
-      </div>
-      <div class="container footer-bottom"><span>© 2026 PSDKU President University Pekanbaru.</span><span>{{ copy.footer }}</span></div>
-    </footer>
-
-    <div class="floating-help">
-      <div v-if="showContactMenu" class="help-popover">
-        <strong>{{ copy.help }}</strong>
-        <span>{{ lang === 'id' ? 'Pilih kanal untuk menghubungi kampus.' : 'Choose a channel to contact the campus.' }}</span>
-        <a :href="contactUrl" target="_blank" rel="noopener noreferrer"><b class="contact-icon wa-icon">W</b> WhatsApp ↗</a>
-        <a :href="instagramUrl" target="_blank" rel="noopener noreferrer"><b class="contact-icon ig-icon">◎</b> Instagram ↗</a>
-        <a :href="`mailto:${officialEmail}`"><b class="contact-icon mail-icon">✉</b> Email ↗</a>
-      </div>
-      <button class="float-help-button" type="button" :aria-expanded="showContactMenu" aria-label="Contact options" @click="showContactMenu = !showContactMenu"><span>{{ showContactMenu ? '×' : '?' }}</span></button>
-    </div>
+    <SiteFooter :lang="lang" :copy="copy" />
+    <FloatingHelp :lang="lang" :copy="copy" />
   </div>
 </template>
 
+<!-- CSS global: disalin persis dari App.vue lama. JANGAN diberi "scoped",
+     karena semua komponen di atas memakai kelas-kelas ini. -->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
 :root{font-family:'DM Sans',sans-serif;color:#202b3b;background:#fff;font-synthesis:none;text-rendering:optimizeLegibility;--navy:#0d2038;--navy2:#142d4d;--red:#b51f32;--red2:#951829;--blue:#31577f;--muted:#667386;--line:#e4e8ee;--soft:#f4f6f8;--serif:'Playfair Display',Georgia,serif}

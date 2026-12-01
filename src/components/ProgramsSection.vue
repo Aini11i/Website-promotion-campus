@@ -1,92 +1,34 @@
 <script setup>
-import data from '../data/kampusData.json'
-
-const programs = data.programs
+defineProps({
+  lang: { type: String, required: true },
+  copy: { type: Object, required: true },
+})
 </script>
 
 <template>
-  <section class="programs-section" id="programs">
-    <div class="programs-container">
-      <h2>Programs</h2>
-      <p class="subtitle">Choose your major</p>
-
-      <div class="program-list">
-        <div v-for="program in programs" :key="program.id" class="program-card">
-          <div class="program-image">
-            <img :src="program.image" :alt="program.name" />
-          </div>
-          <div class="program-body">
-            <h3>{{ program.name }}</h3>
-            <p>{{ program.description }}</p>
-          </div>
+  <section class="section programs-section" id="programs">
+    <div class="container">
+      <div class="section-topline">
+        <div class="section-heading">
+          <span class="eyebrow">{{ copy.programsEyebrow }}</span>
+          <h2>{{ copy.programsTitle }}<br /><em>{{ copy.programsEm }}</em></h2>
         </div>
+        <p class="section-description">{{ copy.programsDesc }}</p>
       </div>
+      <div class="program-grid">
+        <article v-for="(program, index) in copy.programs" :key="program[0]" class="program-card">
+          <div class="image-button program-visual" :aria-label="program[0]">
+            <img :src="index === 0 ? '/images/program-information-systems.jpg' : '/images/program-informatics.jpg'" :alt="program[0]" loading="lazy" />
+            <span class="program-number">0{{ index + 1 }}</span><span class="zoom-hint">＋</span>
+          </div>
+          <div class="program-info">
+            <span class="eyebrow">FACULTY OF COMPUTING</span>
+            <h3>{{ program[0] }}</h3><p>{{ program[1] }}</p>
+            <a :href="index === 0 ? 'https://pekanbaru.president.ac.id/study-program/sylabus/4235-information-system' : 'https://pekanbaru.president.ac.id/study-program/sylabus/1246-informatics'" target="_blank" rel="noopener noreferrer" class="text-link">{{ program[2] }} <span>↗</span></a>
+          </div>
+        </article>
+      </div>
+      <p class="section-footnote">{{ lang === 'id' ? 'Informasi kurikulum, persyaratan, dan status akreditasi perlu dikonfirmasi melalui halaman resmi masing-masing program.' : 'Please confirm curriculum, requirements, and accreditation status through each official program page.' }}</p>
     </div>
   </section>
 </template>
-
-<style scoped>
-.programs-section {
-  background-color: #ffffff;
-  padding: 60px 20px;
-  box-sizing: border-box;
-}
-
-.programs-container {
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-.programs-section h2 {
-  font-size: 32px;
-  margin: 0 0 10px;
-  color: #183653;
-}
-
-.subtitle {
-  color: #555;
-  margin: 0 0 30px;
-}
-
-.program-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 340px));
-  gap: 24px;
-}
-
-.program-card {
-  background-color: #f4f7fb;
-  border: 1px solid #dde5ee;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.program-image {
-  width: 100%;
-  aspect-ratio: 1520 / 1360;
-  background-color: #ffffff;
-  border-bottom: 1px solid #dde5ee;
-}
-
-.program-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-.program-body {
-  padding: 20px;
-}
-
-.program-body h3 {
-  margin: 0 0 10px;
-  color: #234b78;
-}
-
-.program-body p {
-  margin: 0;
-  color: #555;
-  line-height: 1.6;
-}
-</style>
