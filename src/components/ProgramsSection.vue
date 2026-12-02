@@ -28,7 +28,6 @@ defineProps({
           </div>
         </article>
       </div>
-      <p class="section-footnote">{{ lang === 'id' ? 'Informasi kurikulum, persyaratan, dan status akreditasi perlu dikonfirmasi melalui halaman resmi masing-masing program.' : 'Please confirm curriculum, requirements, and accreditation status through each official program page.' }}</p>
     </div>
   </section>
 </template>

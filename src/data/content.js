@@ -88,7 +88,6 @@ export const getCopy = ((lang) => lang === 'id' ? {
   leadershipEyebrow: 'PIMPINAN & AKADEMISI',
   leadershipTitle: 'Mengenal pimpinan',
   leadershipEm: 'dan akademisi kampus.',
-  leadershipDesc: 'Rektor ditampilkan terlebih dahulu, kemudian pimpinan PSDKU dan dosen yang tercantum pada halaman resmi program studi.',
   facilityEyebrow: 'LINGKUNGAN KAMPUS',
   facilityTitle: 'Ruang untuk belajar,',
   facilityEm: 'berdiskusi, dan bertumbuh.',
@@ -153,7 +152,6 @@ export const getCopy = ((lang) => lang === 'id' ? {
   leadershipEyebrow: 'LEADERSHIP & ACADEMICS',
   leadershipTitle: 'Meet the university',
   leadershipEm: 'leadership and academics.',
-  leadershipDesc: 'The Rector is presented first, followed by PSDKU leaders and lecturers listed on the official study program pages.',
   facilityEyebrow: 'CAMPUS ENVIRONMENT',
   facilityTitle: 'Spaces to learn,',
   facilityEm: 'connect, and grow.',
@@ -205,12 +203,22 @@ export const getCampusLeaders = ((lang) => [
 ])
 
 export const getLecturers = ((lang) => [
-  { name: '', role: '', image: '' },
-  { name: '', role: '', image: '' },
-  { name: '', role: '', image: '' },
-  { name: 'Shella Eldwina Fitri, S.T., M.Eng.', role: lang === 'id' ? 'Dosen' : 'Lecturer', image: 'https://pekanbaru.president.ac.id/upload/en/our_lecturer/dosen%20shella.jpg' },
-  { name: '', role: '', image: '' },
-  { name: '', role: '', image: '' },
+  // Foto selain Shella sengaja memakai logo kampus sebagai tempat foto sementara.
+  // Ganti file gambar saat foto dosen resmi sudah tersedia.
+  { name: 'Abdul Ghofir', role: lang === 'id' ? 'Dosen Informatika' : 'Informatics Lecturer', image: '/logo-president-university.png' },
+  { name: 'Andika Candra Jaya', role: lang === 'id' ? 'Dosen Informatika' : 'Informatics Lecturer', image: '/logo-president-university.png' },
+  { name: 'Nur Hadisukmana', role: lang === 'id' ? 'Dosen Informatika' : 'Informatics Lecturer', image: '/logo-president-university.png' },
+  { name: 'Prof. Dr. Muljono', role: lang === 'id' ? 'Dosen Informatika' : 'Informatics Lecturer', image: '/logo-president-university.png' },
+  { name: 'Williem', role: lang === 'id' ? 'Dosen Informatika' : 'Informatics Lecturer', image: '/logo-president-university.png' },
+  { name: 'Shella Eldwina Fitri, S.T., M.Eng.', role: lang === 'id' ? 'Dosen Informatika' : 'Informatics Lecturer', image: 'https://pekanbaru.president.ac.id/upload/en/our_lecturer/dosen%20shella.jpg' },
+  { name: 'Gilang Gumelar, M.Kom.', role: lang === 'id' ? 'Dosen Informatika' : 'Informatics Lecturer', image: '/logo-president-university.png' },
+  { name: 'Yenni Herayani, S.Kom., M.Kom.', role: lang === 'id' ? 'Dosen Sistem Informasi' : 'Information Systems Lecturer', image: '/logo-president-university.png' },
+  { name: 'Genta Sahuri', role: lang === 'id' ? 'Dosen Sistem Informasi' : 'Information Systems Lecturer', image: '/logo-president-university.png' },
+  { name: 'Hadi Suprayitno', role: lang === 'id' ? 'Dosen Sistem Informasi' : 'Information Systems Lecturer', image: '/logo-president-university.png' },
+  { name: 'Hasanul Fahmi', role: lang === 'id' ? 'Dosen Sistem Informasi' : 'Information Systems Lecturer', image: '/logo-president-university.png' },
+  { name: 'Rikip Ginanjar', role: lang === 'id' ? 'Dosen Sistem Informasi' : 'Information Systems Lecturer', image: '/logo-president-university.png' },
+  { name: 'Doni, S.Kom., M.Kom.', role: lang === 'id' ? 'Dosen Sistem Informasi' : 'Information Systems Lecturer', image: '/logo-president-university.png' },
+  { name: 'Hanny Handayani Sucinta, S.Kom., M.Kom.', role: lang === 'id' ? 'Dosen Sistem Informasi' : 'Information Systems Lecturer', image: '/logo-president-university.png' },
 ])
 
 export const getFacilities = ((lang) => [
@@ -222,9 +230,90 @@ export const getFacilities = ((lang) => [
 ])
 
 export const getNews = ((lang) => [
-  { date: lang === 'id' ? '25 November 2026' : 'November 25, 2026', title: lang === 'id' ? 'President University Pekanbaru Gelar Career Seminar' : 'President University Pekanbaru Holds Career Seminar', text: lang === 'id' ? 'Seminar karier bertema penyelarasan potensi mahasiswa dengan kebutuhan industri.' : 'A career seminar on aligning student potential with industry needs.', image: '/images/facility-classroom.jpg', href: 'https://pekanbaru.president.ac.id/id/berita-acara' },
-  { date: lang === 'id' ? '25 November 2026' : 'November 25, 2026', title: 'Essay Writing & LPDP Scholarship Guidance', text: lang === 'id' ? 'Kegiatan edukatif mengenai strategi penulisan esai dan panduan beasiswa LPDP.' : 'An educational session on essay writing strategies and LPDP scholarship guidance.', image: '/images/facility-lounge.jpg', href: 'https://pekanbaru.president.ac.id/news-events/5552-president-university-pekanbaru-hosts-essay-writing' },
-  { date: lang === 'id' ? '02 Februari 2026' : 'February 02, 2026', title: lang === 'id' ? 'PUMA IT dan PUMA IS Gelar PRESFEST' : 'PUMA IT and PUMA IS Host PRESFEST', text: lang === 'id' ? 'Kegiatan mahasiswa dengan konsep Costume Party yang menjadi ruang untuk berkreasi, bekerja sama, dan mengembangkan kemampuan organisasi.' : 'A student event with a Costume Party concept, creating space to be creative, collaborate, and develop organizational skills.', image: 'https://pekanbaru.president.ac.id/upload/en/news_and_events/thumbnail/acde05c92f12a6e49ada8b9f9524a155.jpeg', href: 'https://pekanbaru.president.ac.id/news-events/1260-puma-it-and-puma-is-successfully-organized-presfes' },
+  {
+    date: lang === 'id' ? '10 Oktober 2025' : 'October 10, 2025',
+    title: lang === 'id' ? 'Kuliah Umum Bersama Japan Ardiyansyah Djafar' : 'Public Lecture with Japan Ardiyansyah Djafar',
+    text: lang === 'id' ? 'Mahasiswa mengikuti kuliah umum bersama Japan Ardiyansyah Djafar, Direktur Marketing Jababeka.' : 'Students attended a public lecture with Japan Ardiyansyah Djafar, Marketing Director of Jababeka.',
+    image: '/images/activities/campus-activity-01.jpg',
+    href: 'https://pekanbaru.president.ac.id/id/berita-acara',
+  },
+  {
+    date: lang === 'id' ? '4 Desember 2025' : 'December 4, 2025',
+    title: lang === 'id' ? 'Kegiatan Survival Economy' : 'Survival Economy Activity',
+    text: lang === 'id' ? 'Kegiatan mata kuliah Survival Economy yang diikuti mahasiswa President University Pekanbaru.' : 'A Survival Economy course activity attended by President University Pekanbaru students.',
+    image: '/images/activities/campus-activity-02.jpg',
+    href: 'https://pekanbaru.president.ac.id/id/berita-acara',
+  },
+  {
+    date: lang === 'id' ? '16–17 Desember 2025' : 'December 16–17, 2025',
+    title: lang === 'id' ? 'Class Meeting di SMA 9 Pekanbaru' : 'Class Meeting at SMA 9 Pekanbaru',
+    text: lang === 'id' ? 'Mahasiswa mengikuti kegiatan class meeting bersama SMA 9 Pekanbaru.' : 'Students took part in a class meeting activity with SMA 9 Pekanbaru.',
+    image: '/images/activities/campus-activity-03.jpg',
+    href: 'https://pekanbaru.president.ac.id/id/berita-acara',
+  },
+  {
+    date: lang === 'id' ? '21 September 2025' : 'September 21, 2025',
+    title: 'Presuniv Run 2025',
+    text: lang === 'id' ? 'Mahasiswa ikut berpartisipasi dalam kegiatan Presuniv Run 2025.' : 'Students participated in the Presuniv Run 2025 event.',
+    image: '/images/activities/campus-activity-04.jpg',
+    href: 'https://pekanbaru.president.ac.id/id/berita-acara',
+  },
+  {
+    date: lang === 'id' ? '11 April 2026' : 'April 11, 2026',
+    title: lang === 'id' ? 'Halal Bihalal President University Pekanbaru' : 'President University Pekanbaru Halal Bihalal',
+    text: lang === 'id' ? 'Kegiatan Halal Bihalal President University Pekanbaru bersama Paputra Manggala.' : 'A Halal Bihalal gathering with President University Pekanbaru and Paputra Manggala.',
+    image: '/images/activities/campus-activity-05.jpg',
+    href: 'https://pekanbaru.president.ac.id/id/berita-acara',
+  },
+  {
+    date: lang === 'id' ? 'April 2025' : 'April 2025',
+    title: 'Hijab Festival',
+    text: lang === 'id' ? 'Kegiatan Hijab Festival yang diselenggarakan oleh PUMA IS.' : 'The Hijab Festival organized by PUMA IS.',
+    image: '/images/activities/campus-activity-06.jpg',
+    href: 'https://www.instagram.com/pumais_pku/',
+  },
+  {
+    date: lang === 'id' ? '21 Juni 2026' : 'June 21, 2026',
+    title: lang === 'id' ? 'Festival Talam Durian' : 'Talam Durian Festival',
+    text: lang === 'id' ? 'President University Pekanbaru berpartisipasi sebagai sponsor dalam Festival Talam Durian.' : 'President University Pekanbaru participated as a sponsor of the Talam Durian Festival.',
+    image: '/images/activities/campus-activity-07.jpg',
+    href: 'https://pekanbaru.president.ac.id/id/berita-acara',
+  },
+  {
+    date: lang === 'id' ? '22 Juli' : 'July 22',
+    title: lang === 'id' ? 'Kunjungan Yayasan Rumah Kasih Peduli Bangsa' : 'Visit to Rumah Kasih Peduli Bangsa Foundation',
+    text: lang === 'id' ? 'Kegiatan untuk meningkatkan pengetahuan, menumbuhkan empati, dan menguatkan kepedulian terhadap kesehatan mental.' : 'An activity to increase knowledge, build empathy, and strengthen awareness of mental health.',
+    image: '/images/activities/campus-activity-08.jpg',
+    href: 'https://pekanbaru.president.ac.id/id/berita-acara',
+  },
+  {
+    date: lang === 'id' ? '11 Juli 2026' : 'July 11, 2026',
+    title: lang === 'id' ? 'Pengabdian kepada Masyarakat' : 'Community Service',
+    text: lang === 'id' ? 'Kegiatan mata kuliah Pancasila dengan tema penguatan literasi digital untuk membangun budaya kritis, toleran, dan tanggap terhadap hoaks melalui platform edukasi berbasis website.' : 'A Pancasila course community service activity focused on digital literacy and building a critical, tolerant, and responsive culture through a website-based educational platform.',
+    image: '/images/activities/campus-activity-09.jpg',
+    href: 'https://pekanbaru.president.ac.id/id/berita-acara',
+  },
+  {
+    date: lang === 'id' ? 'Kegiatan Kampus' : 'Campus Activity',
+    title: 'Essay Writing & LPDP Scholarship Guidance',
+    text: lang === 'id' ? 'Kegiatan edukatif mengenai strategi penulisan esai dan panduan beasiswa LPDP.' : 'An educational session on essay writing strategies and LPDP scholarship guidance.',
+    image: '/images/activities/campus-activity-10.jpg',
+    href: 'https://pekanbaru.president.ac.id/news-events/5552-president-university-pekanbaru-hosts-essay-writing',
+  },
+  {
+    date: lang === 'id' ? '1 Oktober 2026' : 'October 1, 2026',
+    title: 'Halloween',
+    text: lang === 'id' ? 'Kegiatan kebersamaan mahasiswa dalam perayaan Halloween di kampus.' : 'A student gathering held as part of the campus Halloween celebration.',
+    image: '/images/activities/campus-activity-11.jpg',
+    href: 'https://pekanbaru.president.ac.id/id/berita-acara',
+  },
+  {
+    date: lang === 'id' ? '12 Mei 2026' : 'May 12, 2026',
+    title: lang === 'id' ? 'Kegiatan Survival Economy' : 'Survival Economy Activity',
+    text: lang === 'id' ? 'Dokumentasi kegiatan mata kuliah Survival Economy bersama mahasiswa.' : 'A documented Survival Economy course activity with students.',
+    image: '/images/activities/campus-activity-12.jpg',
+    href: 'https://pekanbaru.president.ac.id/id/berita-acara',
+  },
 ])
 
 export const navHrefs = ['#home', '#about', '#programs', '#leadership', '#facilities', '#admission', '#news', '#contact']

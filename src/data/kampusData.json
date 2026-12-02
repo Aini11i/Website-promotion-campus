@@ -75,39 +75,5 @@
       "name": "Computer Laboratory",
       "image": "/images/facility-computer-lab.jpg"
     }
-  ],
-  "tuition": {
-    "title": "Tuition & Admission",
-    "subtitle": "Tuition information, admission paths, and scholarships",
-    "details": "For the latest information about tuition fees and payment schemes, please contact our admissions team through Instagram or WhatsApp.",
-    "admissionPaths": [
-      {
-        "id": 1,
-        "name": "Regular Path",
-        "description": "Open to all high school graduates through the standard selection test."
-      },
-      {
-        "id": 2,
-        "name": "Achievement Path",
-        "description": "Based on academic report cards and achievements."
-      },
-      {
-        "id": 3,
-        "name": "Scholarship Path",
-        "description": "For outstanding students who need financial support."
-      }
-    ],
-    "scholarships": [
-      {
-        "id": 1,
-        "name": "Academic Excellence",
-        "description": "Tuition discount for students with top grades."
-      },
-      {
-        "id": 2,
-        "name": "Financial Aid",
-        "description": "Support for students from families in need."
-      }
-    ]
-  }
+  ]
 }

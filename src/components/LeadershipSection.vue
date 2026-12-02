@@ -17,7 +17,6 @@ const lecturers = computed(() => getLecturers(props.lang))
     <div class="container">
       <div class="section-topline">
         <div class="section-heading"><span class="eyebrow">{{ copy.leadershipEyebrow }}</span><h2>{{ copy.leadershipTitle }}<br /><em>{{ copy.leadershipEm }}</em></h2></div>
-        <p class="section-description">{{ copy.leadershipDesc }}</p>
       </div>
       <article class="rector-feature">
         <div class="rector-copy">
@@ -49,11 +48,8 @@ const lecturers = computed(() => getLecturers(props.lang))
       </div>
       <div class="lecturer-grid">
         <article v-for="(lecturer, index) in lecturers" :key="index" class="lecturer-card">
-          <div v-if="lecturer.image" class="lecturer-photo">
+          <div class="lecturer-photo">
             <img :src="lecturer.image" :alt="lecturer.name" loading="lazy" />
-          </div>
-          <div v-else class="lecturer-photo lecturer-photo-empty">
-            <span>{{ lang === 'id' ? 'Foto akan ditambahkan' : 'Photo coming soon' }}</span>
           </div>
           <div v-if="lecturer.name" class="lecturer-info"><h4>{{ lecturer.name }}</h4><p>{{ lecturer.role }}</p></div>
         </article>
@@ -62,7 +58,6 @@ const lecturers = computed(() => getLecturers(props.lang))
         <a href="https://pekanbaru.president.ac.id/study-program/our-lecturer/1246-informatics" target="_blank" rel="noopener noreferrer">{{ lang === 'id' ? 'Daftar dosen Informatika' : 'Informatics lecturers' }} ↗</a>
         <a href="https://pekanbaru.president.ac.id/study-program/our-lecturer/4235-information-system" target="_blank" rel="noopener noreferrer">{{ lang === 'id' ? 'Daftar dosen Sistem Informasi' : 'Information Systems lecturers' }} ↗</a>
       </div>
-      <p class="academic-note">{{ lang === 'id' ? 'Daftar akademisi mengikuti nama yang ditampilkan pada halaman resmi program studi President University Pekanbaru. Profil dapat berubah mengikuti pembaruan kampus.' : 'The academic profiles follow the names displayed on the official President University Pekanbaru study program pages and may change as the campus updates its information.' }}</p>
     </div>
   </section>
 </template>

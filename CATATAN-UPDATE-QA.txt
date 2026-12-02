@@ -1,0 +1,18 @@
+UPDATE WEBSITE PSDKU PRESIDENT UNIVERSITY PEKANBARU
+
+Perubahan:
+1. Bagian Tuition dihapus karena informasi biaya kuliah tidak tersedia untuk ditampilkan.
+2. Foto program studi diatur agar seluruh gambar terlihat dan tidak terpotong.
+3. Foto Rektor diatur agar tetap proporsional, termasuk pada tampilan handphone.
+4. Bagian dosen hanya menampilkan profil Shella Eldwina Fitri. Kotak foto kosong dihapus agar foto dosen lain dapat ditambahkan sendiri setelah tersedia.
+5. Cerita dan Aktivitas Kampus diperbarui dengan 12 foto dari dokumen yang diberikan.
+6. Kartu berita dirapikan agar sejajar dan tinggi kontennya konsisten.
+7. Panah dekoratif yang tidak memiliki fungsi klik di bagian jalur penerimaan dihapus. Tautan informasi penerimaan dan beasiswa tetap dapat dibuka.
+
+Cara memperbarui website:
+- Ekstrak ZIP ini.
+- Ganti file project lama dengan isi folder project yang baru.
+- Jalankan npm install jika diperlukan.
+- Jalankan npm run dev untuk mengecek website.
+- Jika sudah sesuai, lakukan commit dan push ke branch main di GitHub.
+- Vercel akan menjalankan deployment otomatis setelah perubahan masuk ke branch main.
